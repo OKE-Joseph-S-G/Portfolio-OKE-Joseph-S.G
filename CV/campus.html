@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Campus Connect — Média Universitaire | JSG Portfolio</title>
+  <link rel="stylesheet" href="project-page.css">
+</head>
+<body>
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <header class="page-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <a href="index.html" class="back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Retour au portfolio
+        </a>
+        <span class="header-badge">Projet Web</span>
+      </div>
+      <div class="header-content">
+        <div class="project-icon-wrap">
+          <div class="project-icon">🎓</div>
+          <div>
+            <h1>Campus Connect – Média Universitaire Numérique</h1>
+            <p class="project-subtitle">Plateforme dynamique servant de média officiel du campus : étudiants, clubs, événements, actualités, vidéos, interviews et contenus créatifs autour de la vie universitaire.</p>
+          </div>
+        </div>
+        <div class="tech-tags">
+          <span class="tech-tag">Laravel</span>
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">MySQL</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="gallery-container">
+    <p class="gallery-count" id="gallery-count"></p>
+    <section class="gallery-grid" id="gallery"></section>
+    <p class="gallery-note" id="gallery-note">Chargement des captures d'écran...</p>
+  </main>
+  <div id="lb" class="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <button class="lb-close" id="lb-close" aria-label="Fermer">✕</button>
+      <img id="lb-img" src="" alt="">
+      <div id="lb-caption" class="lb-caption"></div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const gallery=document.getElementById('gallery'),note=document.getElementById('gallery-note'),count=document.getElementById('gallery-count');
+      const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbCap=document.getElementById('lb-caption'),lbClose=document.getElementById('lb-close');
+      const basePath='assets/projects/campus/';
+      const imageMap=[
+        {file:'c1.png',title:'Accueil',desc:"Interface d'accueil de Campus Connect."},
+        {file:'c2.png',title:'Actualités',desc:"Fil d'actualités du campus."},
+        {file:'c5.png',title:'Événements',desc:"Calendrier des événements universitaires."},
+        {file:'c6.png',title:'À la une',desc:"Articles et contenus vedettes."},
+        {file:'c4.png',title:'Aide et financement',desc:"Ressources sur les bourses et aides financières."}
+      ];
+      let loaded=0;
+      imageMap.forEach(img=>{
+        const src=basePath+img.file,el=new Image();
+        el.onload=(function(s,cap){return function(){
+          const a=document.createElement('article');a.className='gallery-item';
+          a.innerHTML=`<div class="img-wrap"><img src="${s}" alt="${cap.title}" loading="lazy"><div class="zoom-hint">🔍</div></div><div class="caption"><strong>${cap.title}</strong><p>${cap.desc}</p></div>`;
+          gallery.appendChild(a);a.querySelector('img').addEventListener('click',()=>openLightbox(s,cap));
+          loaded++;note.textContent='';count.textContent=loaded+' capture'+(loaded>1?'s':'')+' disponible'+(loaded>1?'s':'');
+        };})(src,img);
+        el.onerror=()=>console.warn('Introuvable:',img.file);el.src=src;
+      });
+      setTimeout(()=>{if(loaded===0)note.textContent='Aucune image trouvée dans assets/projects/campus/.';},800);
+      function openLightbox(s,cap){
+        const tmp=new Image();
+        tmp.onload=function(){
+          const sc=Math.min(1,(window.innerWidth*.9)/tmp.naturalWidth,(window.innerHeight*.85)/tmp.naturalHeight);
+          lbImg.src=s;lbImg.alt=cap.title;lbImg.style.width=Math.round(tmp.naturalWidth*sc)+'px';lbImg.style.height='auto';
+          lbCap.textContent=cap.title+' — '+cap.desc;lb.classList.add('open');lb.setAttribute('aria-hidden','false');
+        };
+        tmp.onerror=function(){lbImg.src=s;lbImg.alt=cap.title;lbCap.textContent=cap.title;lb.classList.add('open');lb.setAttribute('aria-hidden','false');};
+        tmp.src=s;
+      }
+      function closeLightbox(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');lbImg.src='';lbImg.style.width='';lbImg.style.height='';lbCap.textContent='';}
+      lbClose.addEventListener('click',closeLightbox);
+      lb.addEventListener('click',e=>{if(e.target===lb)closeLightbox();});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+    })();
+  </script>
+</body>
+</html>

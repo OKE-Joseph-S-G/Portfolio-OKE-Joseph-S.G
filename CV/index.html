@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Portfolio de Joseph S.G OKE - Développeur Full Stack passionné. Spécialisé en développement Web (Laravel, React, Django) et Mobile (Kotlin, Java). Découvrez mes projets et compétences." />
+    <meta name="keywords"
+        content="développeur full stack, développeur web, développeur mobile, Laravel, React, Python, Django, Kotlin, portfolio, Benin" />
+    <meta name="author" content="Joseph S.G OKE" />
+    <meta property="og:title" content="Joseph S.G OKE - Développeur Full Stack" />
+    <meta property="og:description" content="Portfolio d'un développeur passionné spécialisé en Web & Mobile" />
+    <meta property="og:type" content="website" />
+    <title>Joseph S.G OKE | Développeur Full Stack - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+
+<body class="dark-theme">
+    <!-- Preloader -->
+    <div id="preloader">
+        <!-- Split-panel reveal -->
+        <div class="preloader-panel panel-top"></div>
+        <div class="preloader-panel panel-bottom"></div>
+        <!-- Nebula background glow -->
+        <div class="preloader-nebula"></div>
+        <!-- Core: rings + orbiting dots + letters -->
+        <div class="preloader-core">
+            <div class="preloader-ring outer-ring"></div>
+            <div class="preloader-ring inner-ring"></div>
+            <div class="preloader-ring micro-ring"></div>
+            <!-- Orbiting luminous dots -->
+            <div class="orbit-dot dot-1"></div>
+            <div class="orbit-dot dot-2"></div>
+            <div class="orbit-dot dot-3"></div>
+            <!-- JSG letters -->
+            <div class="loader-content">
+                <span class="loader-letter" style="--i:0">J</span>
+                <span class="loader-letter" style="--i:1">S</span>
+                <span class="loader-letter" style="--i:2">G</span>
+            </div>
+        </div>
+        <!-- Percentage counter -->
+        <div class="loader-counter" id="loaderCounter">0<span class="counter-pct">%</span></div>
+        <!-- Progress bar -->
+        <div class="loader-progress">
+            <div class="loader-progress-fill" id="loaderFill"></div>
+        </div>
+        <p class="loader-tagline">Portfolio en chargement...</p>
+    </div>
+
+    <!-- Particles Canvas Background -->
+    <canvas id="particles-canvas"></canvas>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scrollBar"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#profil" class="nav-logo">JSG</a>
+            <ul class="nav-menu">
+                <li><a href="#profil" class="nav-link">Profil</a></li>
+                <li><a href="#expériences" class="nav-link">Expériences</a></li>
+                <li><a href="#projets" class="nav-link">Projets</a></li>
+                <li><a href="#formations" class="nav-link">Formation</a></li>
+                <li><a href="#competences" class="nav-link">Compétences</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Basculer thème">
+                    <span class="sr-only">Mode clair</span>
+                    <span class="theme-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                </button>
+                <div class="hamburger" role="button" aria-label="Menu" aria-expanded="false" tabindex="0">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="profile-pic-wrapper">
+                <img src="oke.png" alt="OKE Joseph" class="profile-pic" />
+            </div>
+            <header class="header-animated">
+                <h1 class="animated-name">Joseph S.G OKE</h1>
+                <p class="typing-text-container"><span id="typing-text"></span><span class="typing-cursor"></span></p>
+                <a href="assets/CV Joseph_S_G _OKE.pdf" class="btn-download-cv" download>
+                    📥 Télécharger CV
+                </a>
+                <div class="contact">
+                    <p><strong>📧</strong> <a href="mailto:gbesekjosoke2006@gmail.com"
+                            class="contact-link">gbesekjosoke2006@gmail.com</a></p>
+                    <p><strong>📞</strong> <a href="tel:+22901431716" class="contact-link">+229 01 43 17 16 12</a> / <a
+                            href="tel:+22901598857" class="contact-link">+229 01 59 88 57 34</a></p>
+                </div>
+                <div class="social-links">
+                    <h4>Réseaux Sociaux</h4>
+                    <div class="social-icons">
+                        <a href="https://github.com/OKE-Joseph-S-G" target="_blank" class="social-icon" title="GitHub">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/gb%C3%A8nakpon-s%C3%A8kloka-joseph-oke-6b446a368?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                            target="_blank" class="social-icon" title="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.004 1.418-.103.249-.129.597-.129.946v5.441h-3.554s.05-8.736 0-9.646h3.554v1.348c.421-.649 1.175-1.574 2.859-1.574 2.087 0 3.653 1.36 3.653 4.286v5.586zM5.337 9.433c-1.144 0-1.915-.758-1.915-1.704 0-.951.77-1.704 1.956-1.704 1.184 0 1.915.753 1.94 1.704 0 .946-.756 1.704-1.981 1.704zm1.581 11.019H3.656V8.809h3.262v11.643zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/22959885734" target="_blank" class="social-icon" title="WhatsApp">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/gayver.joseph" target="_blank" class="social-icon"
+                            title="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="https://x.com/JoJoGayver" target="_blank" class="social-icon" title="Twitter">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- LANGUES SECTION IN SIDEBAR -->
+                <div class="languages-sidebar">
+                    <h4>Langues</h4>
+                    <div class="language-list">
+                        <div class="language-item">
+                            <span class="language-name">Français</span>
+                            <span class="language-level">Courant</span>
+                        </div>
+                        <div class="language-item">
+                            <span class="language-name">Anglais</span>
+                            <span class="language-level">Amateur</span>
+                        </div>
+                        <div class="language-item">
+                            <span class="language-name">Yoruba</span>
+                            <span class="language-level">Amateur</span>
+                        </div>
+                        <div class="language-item">
+                            <span class="language-name">Goun</span>
+                            <span class="language-level">Courant</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+        </aside>
+
+        <main class="content">
+            <section class="content-section" id="profil">
+                <h2>PROFIL</h2>
+                <div class="section-box profil-box">
+                    <div class="profil-content">
+                        <div class="profil-intro">
+                            <p class="profil-text">Développeur Full Stack passionné avec plus de 3 ans d'expérience en
+                                développement Web et Mobile moderne.</p>
+                        </div>
+                        <div class="profil-highlights">
+                            <div class="highlight-item">
+                                <span class="highlight-icon" aria-hidden="true">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M3 3h18v4H3zM6 10h12v3H6zM8 15h8v2H8z" />
+                                    </svg>
+                                </span>
+                                <span>Spécialisé en architecture front-end et back-end</span>
+                            </div>
+                            <div class="highlight-item">
+                                <span class="highlight-icon" aria-hidden="true">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 3a9 9 0 100 18 4 4 0 010-8 1 1 0 001-1 6 6 0 10-1-11z" />
+                                    </svg>
+                                </span>
+                                <span>UI/UX design et conception d'applications mobiles performantes</span>
+                            </div>
+                            <div class="highlight-item">
+                                <span class="highlight-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 00-3 13v2h6v-2a7 7 0 00-3-13z" />
+                                    </svg>
+                                </span>
+                                <span>Toujours en quête d'innovation et de solutions optimales</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section" id="expériences">
+                <h2>EXPÉRIENCES</h2>
+                <div class="section-box experiences-box">
+                    <div class="job">
+                        <div class="job-header">
+                            <h3>Développeur Web et Mobile</h3>
+                            <span class="job-period">2026 - Aujourd'hui</span>
+                        </div>
+                        <ul>
+                            <li>Développement d'applications web/Mobile performantes et évolutives</li>
+                            <li>Optimisation du code et amélioration des performances</li>
+                            <li>Collaboration avec les équipes produit et design</li>
+                        </ul>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-header">
+                            <h3>Développeur Junior - Code</h3>
+                            <span class="job-period">2024 - Aujourd'hui</span>
+                        </div>
+                        <ul>
+                            <li>Participation à la conception de solutions personnalisées</li>
+                            <li>Contribution à la refonte de code existant</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section" id="projets">
+                <h2>Mes Projets</h2>
+                <div class="section-box">
+                    <div class="project-grid">
+                        <div class="project-card">
+                            <h3>Application de Gestion des Matériels Municipaux</h3>
+                            <p>Plateforme complète de gestion d'inventaire avec Laravel, React, MySQL. Gestion des
+                                assets, rapports analytiques et dashboards en temps réel.</p>
+                            <div class="project-links">
+                                <a href="https://github.com/farid83/gest_auto_mat_mairie.git"
+                                    class="project-link github-link" title="GitHub">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                    </svg>
+                                </a>
+                                <a href="#" class="project-link portfolio-link" title="Voir le projet" target="_blank"
+                                    rel="noopener">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <h3>Site de Gestion d'Analyses Médicales</h3>
+                            <p>Système d'information de Gestion des Analyses Médicales est un projet académique visant à
+                                automatiser le suivi des patients et de leurs analyses en laboratoire, avec gestion des
+                                résultats, historique et respect des normes biologiques développé avec Django,
+                                PostgreSQL, HTML/CSS, JavaScript.</p>
+                            <div class="project-links">
+                                <a href="https://github.com/JoJoGayver/JosMoh.git" class="project-link github-link"
+                                    title="GitHub">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                    </svg>
+                                </a>
+                                <a href="sigam.html" class="project-link portfolio-link" title="Voir le projet">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <h3>Campus Connect – Média Universitaire Numérique</h3>
+                            <p>Une plateforme dynamique et interactive qui devient le média officiel ou semi-officiel du
+                                campus, connectant étudiants, clubs, événements, actualités, vidéos, interviews et
+                                contenus créatifs autour de la vie universitaire développée avec Laravel, React et MySQL
+                            <p>
+                            <div class="project-links">
+                                <a href="#" class="project-link github-link" title="GitHub">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                    </svg>
+                                </a>
+                                <a href="campus.html" class="project-link portfolio-link" title="Voir le projet">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <h3>Plateforme de Gestion de Mercerie</h3>
+                            <p>Plateforme web de gestion d’une mercerie, permettant l’automatisation des opérations
+                                courantes : gestion des articles, suivi des stocks, enregistrement des ventes et gestion
+                                des clients développée avec Django, HTML,CSS,JS.</p>
+                            <div class="project-links">
+                                <a href="https://github.com/OKE-Joseph-S-G/gestion_mercerie.git"
+                                    class="project-link github-link" title="GitHub">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                    </svg>
+                                </a>
+                                <a href="gestion-mercerie.html" class="project-link portfolio-link"
+                                    title="Voir le projet">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <h3>Plateforme de Chœur Manger</h3>
+                            <p>Site permettant l’inscription complète des enfants de chœur, l’organisation par niveaux,
+                                la gestion d’une archive numérique, la mise à jour d’un calendrier d’activités avec
+                                notifications de rappel, et la conservation de l’historique du groupe à travers des
+                                photos, descriptions et une galerie des anciens membres développée avec JS, HTML, CSS.
+                            </p>
+                            <div class="project-links">
+                                <a href="#" class="project-link github-link" title="GitHub">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                    </svg>
+                                </a>
+                                <a href="manager.html" class="project-link portfolio-link" title="Voir le projet">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <h3>HealthTrack – Calculateur d’IMC</h3>
+                            <p>Une application mobile simple, moderne et intuitive dédiée à la santé et au bien-être
+                                développée Kotlin et Material Design. Elle permet de calculer rapidement l’Indice de
+                                Masse Corporelle (IMC) et d’interpréter les résultats selon les normes de l’OMS.</p>
+                            <div class="project-links">
+                                <a href="#" class="project-link github-link" title="GitHub">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                    </svg>
+                                </a>
+                                <a href="healthtrack.html" class="project-link portfolio-link" title="Voir le projet">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section" id="formations">
+                <h2>FORMATION</h2>
+                <div class="section-box formations-box">
+                    <div class="formation-item">
+                        <div class="formation-header">
+                            <h3>Licence en Systeme Informatique et Logiciel</h3>
+                            <span class="formation-date">2026 - Aujourd'hui</span>
+                        </div>
+                        <p class="formation-school">Les Cours Sonou de Cotonou</p>
+                        <ul class="formation-courses">
+                            <li>Conception graphique UX/UI</li>
+                            <li>Gestion avancée de Base de Données</li>
+                            <li>Création d'application desktop</li>
+                            <li>Conception de Site Web/Mobile</li>
+                            <li>Conception d'application Mobile</li>
+                            <li>Technique avancée de développement web</li>
+                        </ul>
+                    </div>
+                    <div class="formation-item">
+                        <div class="formation-header">
+                            <h3>BAC Série C</h3>
+                            <span class="formation-date">2023</span>
+                        </div>
+                    </div>
+                    <div class="formation-item">
+                        <div class="formation-header">
+                            <h3>Certification MOOC SecNum</h3>
+                            <span class="formation-date">En cours</span>
+                        </div>
+                        <p class="formation-school">Académie ANSSI</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section" id="competences">
+                <h2>Compétences</h2>
+
+                <!-- Frontend Development -->
+                <div class="skills-category">
+                    <h3 class="category-title">🎨 Développement Frontend</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card" data-level="95">
+                            <div class="skill-icon" aria-hidden="true">
+                                <img src="https://cdn.simpleicons.org/html5/e34f26" alt="HTML5 logo">
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">HTML5</div>
+                                <div class="skill-level">Avancé</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card" data-level="90">
+                            <div class="skill-icon multiple" aria-hidden="true">
+                                <div class="logo-group">
+                                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/css3.svg"
+                                        alt="CSS logo">
+                                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/tailwindcss.svg"
+                                        alt="Tailwind logo">
+                                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/bootstrap.svg"
+                                        alt="Bootstrap logo">
+                                </div>
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">CSS / Tailwind / Bootstrap</div>
+                                <div class="skill-level">Avancé</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card" data-level="85">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" /><text x="12" y="16" font-size="10"
+                                        text-anchor="middle" fill="#fff" font-family="Arial">JS</text>
+                                </svg>
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">JavaScript</div>
+                                <div class="skill-level">Avancé</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card" data-level="82">
+                            <div class="skill-icon" aria-hidden="true">
+                                <img src="https://cdn.simpleicons.org/react/61dafb" alt="React Native logo">
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">React Native</div>
+                                <div class="skill-level">Amateur</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Backend Development -->
+                <div class="skills-category">
+                    <h3 class="category-title">⚙️ Développement Backend</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card" data-level="85">
+                            <div class="skill-icon" aria-hidden="true">
+                                <img src="https://cdn.simpleicons.org/php/777bb4" alt="PHP logo">
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">PHP</div>
+                                <div class="skill-level">Avancé</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card" data-level="88">
+                            <div class="skill-icon" aria-hidden="true">
+                                <img src="https://cdn.simpleicons.org/laravel/ff2d20" alt="Laravel logo">
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">Laravel</div>
+                                <div class="skill-level">Intermédiaire</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card" data-level="80">
+                            <div class="skill-icon" aria-hidden="true">
+                                <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/python.svg"
+                                    alt="Python logo">
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">Python</div>
+                                <div class="skill-level">Avancé</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card" data-level="75">
+                            <div class="skill-icon" aria-hidden="true">
+                                <img src="https://cdn.simpleicons.org/django/092e20" alt="Django logo">
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">Django</div>
+                                <div class="skill-level">Intermédiaire</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Development -->
+                <div class="skills-category">
+                    <h3 class="category-title">📱 Développement Mobile</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card" data-level="80">
+                            <div class="skill-icon" aria-hidden="true">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+                                    alt="Java logo">
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">Java</div>
+                                <div class="skill-level">Avancé</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card" data-level="75">
+                            <div class="skill-icon" aria-hidden="true">
+                                <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/kotlin.svg"
+                                    alt="Kotlin logo">
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">Kotlin</div>
+                                <div class="skill-level">Amateur</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card" data-level="70">
+                            <div class="skill-icon" aria-hidden="true">
+                                <img src="https://cdn.simpleicons.org/cplusplus/00599c" alt="C++ logo">
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">C++</div>
+                                <div class="skill-level">Amateur</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database & Tools -->
+                <div class="skills-category">
+                    <h3 class="category-title">🗄️ Base de Données & Outils</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card" data-level="87">
+                            <div class="skill-icon multiple" aria-hidden="true">
+                                <div class="logo-group">
+                                    <img src="https://cdn.simpleicons.org/mysql/4479a1" alt="MySQL logo">
+                                    <img src="https://cdn.simpleicons.org/postgresql/336791" alt="PostgreSQL logo">
+                                    <img src="https://cdn.simpleicons.org/sqlite/003b57" alt="SQLite logo">
+                                </div>
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">MySQL / PostgreSQL / SQLite</div>
+                                <div class="skill-level">Avancé</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card" data-level="90">
+                            <div class="skill-icon" aria-hidden="true">
+                                <img src="https://cdn.simpleicons.org/git/f05032" alt="Git logo">
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">Git</div>
+                                <div class="skill-level">Amateur</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card" data-level="90">
+                            <div class="skill-icon" aria-hidden="true">
+                                <img src="https://cdn.simpleicons.org/github/181717" alt="GitHub logo">
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">GitHub</div>
+                                <div class="skill-level">Avancé</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card" data-level="95">
+                            <div class="skill-icon" aria-hidden="true">
+                                <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/visualstudiocode.svg"
+                                    alt="VS Code logo">
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">VS Code</div>
+                                <div class="skill-level">Expert</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-card" data-level="80">
+                            <div class="skill-icon" aria-hidden="true">
+                                <img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/androidstudio.svg"
+                                    alt="Android Studio logo">
+                            </div>
+                            <div class="skill-info">
+                                <div class="skill-name">Android Studio</div>
+                                <div class="skill-level">Amateur</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+        const themeIcon = document.querySelector('.theme-icon');
+
+        const sunIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+        const moonIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/></svg>`;
+
+        function updateThemeButton() {
+            const pressed = body.classList.contains('dark-theme');
+            toggleBtn.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+            const sr = toggleBtn.querySelector('.sr-only');
+            if (sr) sr.textContent = pressed ? 'Mode clair' : 'Mode sombre';
+            themeIcon.innerHTML = pressed ? sunIcon : moonIcon;
+        }
+
+        toggleBtn.addEventListener('click', function () {
+            body.classList.toggle('dark-theme');
+            updateThemeButton();
+        });
+
+        updateThemeButton();
+
+        // Hamburger menu toggle (click + keyboard)
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        function toggleMenu() {
+            const expanded = hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        hamburger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleMenu();
+            }
+        });
+
+        // Close mobile menu when clicking on a nav link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Close menu when clicking outside the menu or hamburger
+        document.addEventListener('click', (e) => {
+            if (!navMenu.classList.contains('active')) return;
+            const target = e.target;
+            if (!navMenu.contains(target) && !hamburger.contains(target)) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Close menu on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add loaded class after page load for animations
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.body.classList.add('loaded');
+            }, 500);
+        });
+
+        // Intersection Observer for scroll animations (Stagger)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            let delay = 0;
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('is-visible');
+
+                        if (entry.target.classList.contains('skill-card')) {
+                            const level = entry.target.getAttribute('data-level');
+                            const progress = entry.target.querySelector('.skill-progress');
+                            if (progress && level) {
+                                progress.style.width = level + '%';
+                            }
+                        }
+                    }, delay);
+                    delay += 100; // stagger delay
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.project-card, .skill-card, .language-item, .highlight-item, .job').forEach(el => {
+            el.classList.add('stagger-item');
+            observer.observe(el);
+        });
+
+        // Fallback: ensure project '+' links navigate even if other handlers block the default
+        document.querySelectorAll('.project-link.portfolio-link').forEach(a => {
+            a.addEventListener('click', (e) => {
+                const href = a.getAttribute('href');
+                if (!href || href === '#') return;
+                // prefer target behavior
+                if (a.target === '_blank') {
+                    window.open(href, '_blank');
+                } else {
+                    window.location.href = href;
+                }
+            });
+        });
+
+        // --- CUSTOM CURSOR ---
+        const cursor = document.getElementById('cursor');
+        const cursorFollower = document.getElementById('cursorFollower');
+        let mouseX = 0, mouseY = 0;
+        let followerX = 0, followerY = 0;
+
+        // Only activate custom cursor on non-touch devices
+        if (window.matchMedia("(pointer: fine)").matches) {
+            document.body.classList.add('has-custom-cursor');
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+            });
+
+            // Smooth follower animation
+            function animateFollower() {
+                followerX += (mouseX - followerX) * 0.1;
+                followerY += (mouseY - followerY) * 0.1;
+                cursorFollower.style.transform = `translate3d(${followerX}px, ${followerY}px, 0)`;
+                requestAnimationFrame(animateFollower);
+            }
+            animateFollower();
+
+            // Add hover effect to interactive elements
+            const interactives = document.querySelectorAll('a, button, .project-card, .skill-card, .social-icon, .hamburger, .theme-toggle');
+            interactives.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.classList.add('cursor-hover');
+                    cursorFollower.classList.add('cursor-hover');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.classList.remove('cursor-hover');
+                    cursorFollower.classList.remove('cursor-hover');
+                });
+            });
+
+            // Hide cursor when leaving window
+            document.addEventListener('mouseout', (e) => {
+                if (e.relatedTarget === null) {
+                    cursor.style.opacity = '0';
+                    cursorFollower.style.opacity = '0';
+                }
+            });
+
+            document.addEventListener('mouseover', () => {
+                cursor.style.opacity = '1';
+                cursorFollower.style.opacity = '1';
+            });
+        }
+
+        // --- SCROLL PROGRESS BAR ---
+        const scrollBar = document.getElementById('scrollBar');
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            scrollBar.style.width = scrollPercent + '%';
+        });
+
+        // --- TYPING EFFECT ---
+        const typingText = document.getElementById('typing-text');
+        const phrases = [
+            "Développeur Web & Applications 📱💻",
+            "Informatique 💡👨‍💻",
+            "Passionné de code et d'innovation 🚀",
+            "Créateur d'expériences numériques ✨"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+
+        function typeEffect() {
+            const currentPhrase = phrases[phraseIndex];
+
+            if (isDeleting) {
+                typingText.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = 30; // Faster delete
+            } else {
+                typingText.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typingSpeed = 80;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typingSpeed = 2000; // Pause at the end of phrase
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typingSpeed = 500; // Pause before starting new phrase
+            }
+
+            setTimeout(typeEffect, typingSpeed);
+        }
+
+        // Start typing effect after initial load animation
+        setTimeout(typeEffect, 1500);
+
+        // --- 3D TILT EFFECT ON PROJECT CARDS ---
+        const tiltCards = document.querySelectorAll('.project-card');
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left; // x position within the element.
+                const y = e.clientY - rect.top;  // y position within the element.
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                // Calculate rotation (inverted for natural tilt)
+                const rotateX = ((y - centerY) / centerY) * -8; // Max rotation 8deg
+                const rotateY = ((x - centerX) / centerX) * 8;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                card.style.zIndex = '10'; // Bring to front while hovering
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
+                card.style.transition = 'transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                card.style.zIndex = '1';
+            });
+
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = 'transform 0.1s ease'; // Fast transition when moving mouse inside
+            });
+        });
+
+        // --- PRELOADER ---
+        (function () {
+            const preloader = document.getElementById('preloader');
+            const fill = document.getElementById('loaderFill');
+            const counter = document.getElementById('loaderCounter');
+            let progress = 0;
+            const minDuration = 2400;
+            const startTime = Date.now();
+
+            function setCounter(val) {
+                if (counter) {
+                    counter.innerHTML = Math.floor(val) + '<span class="counter-pct">%</span>';
+                }
+            }
+
+            // Drive the bar + counter forward
+            const barInterval = setInterval(() => {
+                progress += Math.random() * 10 + 3;
+                if (progress > 95) progress = 95;
+                if (fill) fill.style.width = progress + '%';
+                setCounter(progress);
+            }, 110);
+
+            function finishLoader() {
+                clearInterval(barInterval);
+                if (fill) fill.style.width = '100%';
+                setCounter(100);
+                // Short pause then theatrical reveal
+                setTimeout(() => {
+                    preloader.classList.add('loaded');
+                    setTimeout(() => {
+                        preloader.style.display = 'none';
+                        document.body.classList.add('loaded');
+                    }, 1100);
+                }, 350);
+            }
+
+            window.addEventListener('load', () => {
+                const elapsed = Date.now() - startTime;
+                const remaining = minDuration - elapsed;
+                setTimeout(finishLoader, Math.max(remaining, 0));
+            });
+        })();
+
+        // --- PARTICLES CANVAS BACKGROUND ---
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                // Interaction with mouse
+                let dx = mouseX - this.x;
+                let dy = mouseY - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < 120 && window.matchMedia("(pointer: fine)").matches) {
+                    const forceDirectionX = dx / distance;
+                    const forceDirectionY = dy / distance;
+                    const force = (120 - distance) / 120;
+                    this.x -= forceDirectionX * force * 2;
+                    this.y -= forceDirectionY * force * 2;
+                }
+
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 15000;
+            const isDark = document.body.classList.contains('dark-theme');
+            const color = isDark ? 'rgba(96, 165, 250, 0.4)' : 'rgba(59, 130, 246, 0.4)';
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 0.5;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 0.8) - 0.4;
+                let directionY = (Math.random() * 0.8) - 0.4;
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connectParticles();
+        }
+
+        function connectParticles() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) +
+                        ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < (canvas.width / 10) * (canvas.height / 10)) {
+                        opacityValue = 1 - (distance / 15000);
+                        const isDark = document.body.classList.contains('dark-theme');
+                        ctx.strokeStyle = isDark ? `rgba(96, 165, 250, ${opacityValue * 0.3})` : `rgba(59, 130, 246, ${opacityValue * 0.3})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+        initParticles();
+        animateParticles();
+
+        // Update particle colors on theme toggle
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            setTimeout(initParticles, 100);
+        });
+
+        // --- MAGNETIC BUTTONS ---
+        const magneticElements = document.querySelectorAll('.btn-download-cv, .social-icon');
+        magneticElements.forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+
+                el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                el.style.transition = 'transform 0.1s ease-out';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'translate(0px, 0px)';
+                el.style.transition = 'transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            });
+        });
+
+        // --- GLOW REVEAL (SPOTLIGHT) ON CARDS ---
+        const glowCards = document.querySelectorAll('.project-card, .skill-card');
+        glowCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body>
+
+</html>
